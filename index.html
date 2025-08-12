@@ -112,17 +112,24 @@
     .hidden-img.show {
         opacity: 1;
     }
-
+    #jsh{
+        font-size: 30px;
+        text-align: center;
+        margin-top: 100px;
+    }
+    .sog{
+        font-size: 20px;
+        text-align: center;
+    }
 </style>
 <nav id="apple-nav">
     <ul class="nav">
         <!--        <li>🍎</li>-->
         <li class="nav-item"id="yb-li">Who</li>
-        <li class="nav-item">Mac</li>
-        <li class="nav-item">iPad</li>
-        <li class="nav-item">iPhone</li>
-        <li class="nav-item">Watch</li>
-        <li class="nav-item">Vision</li>
+        <li class="nav-item">NCT</li>
+        <li class="nav-item">NCT U</li>
+        <li class="nav-item">RIIZE</li>
+        <li class="nav-item">성격</li>
     </ul>
 </nav>
 
@@ -170,25 +177,34 @@
     <div class="overlay"></div>
     <img src="/src/img/성찬아래3.jpeg" alt="">
 </div>
-<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br>
+<br><br>
+<h2 id="jsh">정성찬</h2>
+<h3 class="sog">2001.09.13</h3>
+<h3 class="sog">진주 정씨(晉州 鄭氏) </h3>
+<h3 class="sog">185.6cm A형 270mm 다른손잡이</h3>
 
-<h2 class>정성찬</h2>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 <script>
     document.querySelectorAll('.overlay').forEach(overlay => {
         overlay.addEventListener('click', () => {
             overlay.classList.add('hidden');
         });
     });
-    const moveScroll= () => {
-        const target = document.getElementById('yb-section');
-        target.scrollIntoView({ behavior: 'smooth' });
-
-        setTimeout(() => {
-            target.querySelector('img').classList.add('show');
-        }, 1000);
-    }
-    document.getElementById('seeMore').addEventListener('click',moveScroll);
-    document.getElementById('yb-li').addEventListener('click',moveScroll);
+    const moveScroll = (selector) => {
+        const target = document.getElementById(selector);
+        const navHeight = document.querySelector('#apple-nav').offsetHeight;
+        const extraSpace = 50; // 원하는 여백(px)
+        const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight - extraSpace;
+        // const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({
+            top: targetPos,
+            behavior: 'smooth'
+        });
+    };
+    document.getElementById('seeMore').addEventListener('click',()=>moveScroll('yb-section'));
+    document.getElementById('yb-li').addEventListener('click',()=>moveScroll('yb-section'));
+    document.getElementById('yb-section').addEventListener('click',()=>moveScroll('jsh'));
 </script>
 </body>
 </html>
