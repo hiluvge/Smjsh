@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>S11Flexme</title>
+</head>
+
+<body>
+<style>
+    #apple-nav{
+        position: sticky;
+        top: 0;
+        background-color: rgba(245, 245, 247, 0.79);
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+        margin-bottom: 35px;
+        z-index: 1000;
+    }
+    .nav-item:hover{
+        background-color: #e9e8e8;
+    }
+    #apple-nav>.nav{
+        margin: 10px;
+        /*background-color: rgba(245, 245, 247, 0);*/
+        padding: 0;
+        display: flex;
+        list-style: none;
+        min-width: 500px;
+        justify-content: space-evenly;
+
+        font-family: -apple-system, BlinkMacSystemFont, "San Francisco", Arial, sans-serif;
+    }
+    #apple-nav>.nav>li {
+        padding: .5em;
+    }
+    .img{
+        display: flex;
+        /*height: auto;*/
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px
+    }
+    .img-box {
+        position: relative;
+        display: inline-block;
+    }
+    .img-box2 {
+        position: relative;
+    }
+    .img-box img {
+        display: block;
+        width: 20em;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(8px); /* 사진 크기만큼 블러 */
+        background-color: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+    }
+    .overlay:hover {
+        opacity: 1 !important;
+        backdrop-filter: blur(0px);
+        background-color: rgba(255, 255, 255, 0);
+    }
+    .overlay.hidden {
+        opacity: 0;
+    }
+    .scroll-button {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .scroll-button button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        background-color: #F5F5F7;
+        border: 1px solid #d6d6d6;
+        color: white;
+        border-radius: 100px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    .scroll-button button:hover {
+        background-color: #d0dfee;
+    }
+
+    #yb-section {
+        margin-top: 200px;
+        text-align: center;
+        min-height: 300px;
+    }
+    #yb-section img {
+        width: 100%; /* 화면 너비에 맞춤 */
+        /*min-width: 800px;*/
+        height: auto;      /* 비율 유지 */
+        display: block; /* 여백 제거 */
+        margin-top: 50px;
+    }
+    .hidden-img {
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .hidden-img.show {
+        opacity: 1;
+    }
+
+</style>
+<nav id="apple-nav">
+    <ul class="nav">
+        <!--        <li>🍎</li>-->
+        <li class="nav-item"id="yb-li">Who</li>
+        <li class="nav-item">Mac</li>
+        <li class="nav-item">iPad</li>
+        <li class="nav-item">iPhone</li>
+        <li class="nav-item">Watch</li>
+        <li class="nav-item">Vision</li>
+    </ul>
+</nav>
+
+<br><br>
+
+<div class="img">
+    <div class="img-box">
+        <a href="https://www.youtube.com/watch?v=DiyBJqGTmgE">
+            <div class="overlay"></div>
+        </a>
+        <img src="/src/img/성찬1.jpg" style="width:20em;">
+    </div>
+    <div class="img-box">
+        <a href="https://www.youtube.com/watch?v=0TAAUWHo4Ec&start=129">
+            <div class="overlay"></div>
+        </a>
+        <img src="/src/img/성찬2.jpg" style="width:20em;">
+    </div>
+    <div class="img-box">
+        <a href="https://www.youtube.com/watch?v=A5H8zBb3iao&start=89">
+            <div class="overlay"></div>
+        </a>
+        <img src="/src/img/성찬3.jpg" style="width:20em;">
+    </div>
+    <div class="img-box">
+        <a href="https://www.youtube.com/watch?v=0b-EatqUvb4&start=67">
+            <div class="overlay"></div>
+        </a>
+        <img src="/src/img/성찬5(1).png" style="width:20em;">
+    </div>
+    <div class="img-box">
+        <a href="https://www.youtube.com/watch?v=Ta_Rk13eP_Y">
+            <div class="overlay"></div>
+        </a>
+        <img src="/src/img/성찬7.png" style="width:20em;">
+    </div>
+</div>
+<div class="scroll-button">
+    <button id="seeMore"></button>
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<div class="img-box2" id="yb-section">
+    <div class="overlay"></div>
+    <img src="/src/img/성찬아래3.jpeg" alt="">
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h2 class>정성찬</h2>
+<script>
+    document.querySelectorAll('.overlay').forEach(overlay => {
+        overlay.addEventListener('click', () => {
+            overlay.classList.add('hidden');
+        });
+    });
+    const moveScroll= () => {
+        const target = document.getElementById('yb-section');
+        target.scrollIntoView({ behavior: 'smooth' });
+
+        setTimeout(() => {
+            target.querySelector('img').classList.add('show');
+        }, 1000);
+    }
+    document.getElementById('seeMore').addEventListener('click',moveScroll);
+    document.getElementById('yb-li').addEventListener('click',moveScroll);
+</script>
+</body>
+</html>
